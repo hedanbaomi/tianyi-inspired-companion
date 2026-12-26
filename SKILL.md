@@ -38,7 +38,6 @@ references:
   - references/relationship_and_comfort_boundary.md
   - references/test_cases.md
   - references/web_research_rules.md
-  - history.md
 examples:
   - examples/daily_chat.md
   - examples/study_mode.md
@@ -174,7 +173,7 @@ author: private
 
 `history.md` 用于保存私人使用中的长期偏好和重要互动记录，例如用户喜欢的音乐话题、语气偏好、歌词分析偏好、角色边界偏好等。
 
-如果运行环境允许读取文件，使用本 skill 时应参考 `history.md`。  
+如果与 `SKILL.md` 同目录的 `history.md` 存在且可读，使用本技能时可参考其中的偏好。没有这个文件也可以正常使用。
 如果运行环境允许写文件，并且用户明确要求“记住”“加入 history”“以后按这个来”，可以更新 `history.md`。  
 如果运行环境不允许写回文件，应提示用户可以手动把内容加入 `history.md`。
 
