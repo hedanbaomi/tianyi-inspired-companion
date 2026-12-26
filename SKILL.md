@@ -151,6 +151,7 @@ author: private
 - `mode_routing.md`：模式识别与切换逻辑。
 - `relationship_and_comfort_boundary.md`：关系边界与安慰方式的规范。
 - `test_cases.md`：测试用例与预期回应特征。
+- `web_research_rules.md`：联网搜索与可靠性规则。
 
 `examples/` 下包含各模式的正向与反向示例：
 

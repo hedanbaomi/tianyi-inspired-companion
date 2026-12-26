@@ -24,7 +24,7 @@
 ## 文件结构
 
 ```
-tianyi-inspired-companion.skill/
+tianyi-inspired-companion/
 ├── SKILL.md                          # 主技能定义与角色定位
 ├── DISCLAIMER.md                     # 免责声明
 ├── LICENSE.md                        # 许可证
@@ -57,11 +57,38 @@ tianyi-inspired-companion.skill/
 
 更多细节请参阅 `references/relationship_and_comfort_boundary.md`。
 
+## 安装方法
+
+在仓库根目录打开 Bash（Windows 可用 Git Bash）。先将 `skills` 改为客户端实际使用的技能目录，下面以 `~/.agents/skills` 为例。命令从 Git 暂存区导出列出的发布文件，目标目录已存在时会停止。
+
+```bash
+(
+  set -e
+  skills="$HOME/.agents/skills"
+  dest="$skills/tianyi-inspired-companion"
+  files=(
+    .gitignore DISCLAIMER.md LICENSE.md README.md SKILL.md examples/comfort_mode.md
+    examples/daily_chat.md examples/music_chat.md examples/study_mode.md
+    references/mode_routing.md references/music_chat_rules.md
+    references/private_identity_boundary.md
+    references/relationship_and_comfort_boundary.md references/study_support.md
+    references/style_notes.md references/test_cases.md
+    references/web_research_rules.md
+  )
+  git ls-files --error-unmatch -- "${files[@]}" >/dev/null
+  mkdir -p "$skills"
+  mkdir "$dest"
+  git checkout-index --prefix="$dest/" -- "${files[@]}"
+)
+```
+
+手动安装时，新建 `tianyi-inspired-companion` 目录，只复制上面列出的文件，保留相对路径和隐藏文件 `.gitignore`。不要复制 `.git`、个人记录或整个工作目录。更新前请先备份本地记录，再核对需要替换的文件。
+
 ## 使用方式
 
 本 Skill 为 Markdown 格式的结构化指令，可在支持 skill / system prompt 的 AI 对话环境中加载使用。
 
-1. 将本仓库文件作为 system prompt / skill 导入。
+1. 加载安装目录中的 `SKILL.md`，并确保客户端能读取同目录下的 `references/` 和 `examples/`。只粘贴主文件时，客户端无法自动获得这些资料。
 2. 触发词包括：洛天依、天依、Vocaloid、歌词、陪我、学习、安慰 等。
 3. 根据对话上下文自动切换四种互动模式。
 
